@@ -1,0 +1,10 @@
+{
+  "name": "podwise",
+  "version": "1.0.0",
+  "description": "Search, summarize and extract insights from podcasts in your Podwise library via the remote Podwise MCP server.",
+  "mcpServers": {
+    "podwise": {
+      "httpUrl": "https://mcp.podwise.ai/mcp"
+    }
+  }
+}
