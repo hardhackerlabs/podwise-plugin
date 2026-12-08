@@ -152,15 +152,6 @@ podwise-plugin/                            # this repository is the plugin (sour
 
 The MCP definition is duplicated as `mcp.json` (portable Agent Plugins, `streamable-http`) and `.mcp.json` (referenced by the Claude Code and Codex manifests, `http`). Keep the transport type matching each platform.
 
-## Brand assets
-
-| Asset | File | Size | Declared in |
-| --- | --- | --- | --- |
-| Logo | `assets/logo.png` | 1024×1024 PNG | `.cursor-plugin/plugin.json` (`logo`), `.codex-plugin/plugin.json` and `plugin.json` (`interface.logo`) |
-| Composer icon | `assets/composer-icon.png` | 256×256 PNG | `.codex-plugin/plugin.json` and `plugin.json` (`interface.composerIcon`), shown in the chat composer |
-
-Brand color is `#7948E8`.
-
 ## Privacy and support
 
 - Privacy policy: https://podwise.ai/privacy
