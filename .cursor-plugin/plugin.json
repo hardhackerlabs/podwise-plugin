@@ -1,6 +1,6 @@
 {
   "name": "podwise",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Search, summarize and extract insights from podcasts in your Podwise library via the Podwise MCP server.",
   "author": {
     "name": "Podwise",

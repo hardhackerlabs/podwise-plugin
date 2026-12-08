@@ -97,7 +97,7 @@ Key highlights:
 
 ---
 
-After the digest, ask: *"Would you like to go deeper on any of these, or save any episode's notes to your PKM?"*
+After the digest, ask: *"Would you like to go deeper on any of these, add any to your listening queue or a custom list, or save an episode's notes to your PKM?"*
 
 ## Step 7: Respond to Follow-Up Requests
 
@@ -108,6 +108,8 @@ After the digest, ask: *"Would you like to go deeper on any of these, or save an
 **Transcript** (token-intensive — request only when you need a specific quote or full record):
 
 - `get_episode_transcript` with the episode `seq` (paginate with `limit` / `offset`).
+
+**Add to listening queue or custom list:** call `add_to_playlist` with the chosen `episodeSeqs` (or `list_my_lists` → `update_list_items` to save to an Episode List).
 
 **Save to PKM:** guide the user to the `episode-notes` workflow for the specific episode, or call `send_episode` / `export_episode_markdown`.
 

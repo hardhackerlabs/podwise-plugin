@@ -1,6 +1,6 @@
 # Podwise MCP Tool Reference
 
-Podwise capabilities are exposed through the remote MCP server at `https://mcp.podwise.ai/mcp`. Use these tools to search episodes, process media, retrieve AI artifacts, manage subscriptions, browse history, and ask questions across podcast transcripts.
+Podwise capabilities are exposed through the remote MCP server at `https://mcp.podwise.ai/mcp`. Use these tools to search episodes, process media, retrieve AI artifacts, manage subscriptions, custom lists and the listening queue (playlist), browse history, and ask questions across podcast transcripts.
 
 Verify the connection before running any workflow:
 
@@ -16,6 +16,8 @@ Every tool identifies content by a **numeric seq**, never by URL.
 | --- | --- | --- |
 | Episode | `episodeSeq`, or the trailing integer of an episode URL | `https://app.podwise.ai/dashboard/episodes/<seq>` |
 | Podcast | `podcastSeq`, or the trailing integer of a podcast URL | `https://app.podwise.ai/dashboard/podcasts/<seq>` |
+| Custom list | numeric `listId` from `list_my_lists`, or the trailing integer of a list URL | `https://app.podwise.ai/dashboard/lists/<id>` |
+| Clip | numeric `clipId` from `list_clips` or `get_list_items` | — |
 
 When the user pastes a Podwise URL, strip it to the trailing integer. Search results already return seqs.
 
@@ -86,9 +88,10 @@ Episodes of one podcast within a date range.
 
 ### list_my_episodes
 
-The user's listening / reading activity, newest first.
+The user's Podwise library episodes, newest first.
 
-- `type` (`"played"` | `"read"`, required) — `played` = listened, `read` = opened in Podwise
+- `type` (`"played"` | `"read"` | `"uploaded"` | `"imported"` | `"starred"`, required) — `played` = play history, `read` = marked as read, `uploaded` = locally uploaded audio files in Uploads, `imported` = URL-imported episodes, `starred` = starred episodes
+- `query` (optional keyword filter on episode title, and podcast name for `read`, `imported`, and `starred`; not supported when `type` is `"played"`)
 - `page` (0-based, default 0)
 - `pageSize` (1–50, default 20)
 
@@ -122,9 +125,9 @@ Start AI processing (transcription, summary, outline) for an episode that is not
 
 ### import_episode
 
-Import a single episode the user has explicitly provided, from a supported source (Xiaoyuzhou or YouTube), and return its `seq`. Only use a link the user gave you in this conversation; never construct, guess or fetch arbitrary URLs. Importing does **not** start processing — call `process_episode` afterwards (with confirmation).
+Import a single episode the user has explicitly provided, from a supported source (Xiaoyuzhou episode URL, Apple Podcasts episode URL, or YouTube video URL), and return its `seq`. Only use a link the user gave you in this conversation; never construct, guess or fetch arbitrary URLs. Importing does **not** start processing — call `process_episode` afterwards (with confirmation).
 
-- `url` (a Xiaoyuzhou or YouTube link the user provided, required)
+- `url` (a Xiaoyuzhou episode, Apple Podcasts episode, or YouTube video link the user provided, required)
 - `private` (boolean, default false)
 
 ### start_audio_upload / complete_audio_upload
@@ -153,6 +156,7 @@ The single call for all AI-generated artifacts of an episode:
 
 - `seq` (integer, required)
 - `language` (optional translation language)
+- `sections` (optional array of `"overview"` | `"takeaways"` | `"chapters"` | `"highlights"` | `"qa"` | `"keywords"` | `"mindmap"`). Defaults to `["overview", "takeaways", "chapters", "highlights"]`; omitted sections are listed in `omittedSections` so you can request Q&A, keywords, or mind map when needed.
 
 There are no separate `get_chapters` / `get_highlights` / `get_qa` / `get_mindmap` / `get_keywords` tools in the remote server. If the episode is not yet transcribed, offer to run `process_episode`.
 
@@ -175,7 +179,7 @@ Prefer `get_episode_summary` unless exact wording or quotes are needed. Transcri
 
 Ask a question and get a transcript-grounded answer synthesized across Podwise's corpus. Returns the answer **with cited source clips** (episode seq, speaker, timestamps).
 
-- `question` (string, ≤1000, required)
+- `question` (string, ≤200 characters, required)
 
 **Counts against the user's Ask quota.** Allow up to 60 seconds; do not cancel early. Do not use it to locate episodes by keyword — use `search_episodes`.
 
@@ -196,6 +200,33 @@ Request an AI translation of a transcribed episode (runs asynchronously).
 ### list_episode_translations
 
 List the translations of an episode and the status of each. Poll this, then read with `get_episode_summary` / `get_episode_transcript` using the same `language`.
+
+---
+
+### Custom Lists
+
+Organize the user's Episode Lists, Podcast Lists, and Clip Lists:
+
+- `list_my_lists` — list custom lists, newest first. Optional `type` (`"all"` | `"episodes"` | `"podcasts"` | `"clips"`, default `"all"`), `query`, `page` (0-based, default 0), `pageSize` (1–50, default 20).
+- `get_list_items` — get a list's metadata and items (episodes, podcasts, or clips matching the list type). `listId` (required); optional `query`, `page`, `pageSize` (1–50, default 20).
+- `create_list` — create a new list. `name` (1–255 chars, required), `type` (`"episodes"` | `"podcasts"` | `"clips"`, required), optional `description` (≤1024 chars).
+- `update_list` — update list metadata. `listId` (required); at least one of `name`, `description` (or `null` to clear), `sortMode` (Clip Lists only: `"AddedAt"` | `"ClipCreatedAt"` | `"EpisodeOrder"`), or `shared` (boolean, Episode and Podcast Lists only — enabling returns a public `shareUrl`; Clip Lists are always private).
+- `update_list_items` — add or remove items in a list without deleting underlying content. `listId` (required), `action` (`"add"` | `"remove"`, required), `items` (1–100 integers: episode seqs for Episode Lists, podcast seqs for Podcast Lists, or clip ids for Clip Lists).
+- `delete_list` — permanently delete a custom list (underlying episodes, podcasts, and clips are kept). `listId` (required). **Confirm with the user first.**
+
+---
+
+### Listening Queue (Playlist)
+
+Manage the user's listening queue (playlist), up to 100 episodes in playback order (index `0` is currently playing / up next):
+
+- `get_playlist` — get the current listening queue in playback order (`seq`, `title`, `podcastName`, `duration`, `playbackTime`, `completed`, `transcribed`, `count`, `maxSize`).
+- `add_to_playlist` — add episodes or an entire Episode List to the queue. Provide exactly one of `episodeSeqs` (1–100 episode seqs) or `listId` (Episode List id); optional `position` (`"playNow"` | `"playNext"` | `"end"`, default `"end"`), `overflowStrategy` (`"reject"` | `"dropTail"`, default `"reject"`).
+- `update_playlist` — non-destructive queue edits. `action` (`"remove"` | `"move"` | `"reorder"`, required):
+  - `action="remove"`: pass `episodeSeqs` to remove.
+  - `action="move"`: pass `seq` and 0-based `index` (`0` is top of queue).
+  - `action="reorder"`: pass `episodeSeqs` containing the exact same set of seqs currently in the queue in the desired order.
+- `clear_playlist` — clear the entire queue (omit `episodeSeqs` or pass `[]`), or replace it entirely with a new list of `episodeSeqs` (up to 100). **Confirm with the user first.**
 
 ---
 
@@ -250,6 +281,15 @@ Integration must already be connected in Podwise settings.
 | Explore a specific show's episodes | `list_podcast_episodes` |
 | See listening history | `list_my_episodes type=played` |
 | See reading history | `list_my_episodes type=read` |
+| See uploaded, imported, or starred episodes | `list_my_episodes type=uploaded` / `imported` / `starred` |
+| Browse or inspect custom lists | `list_my_lists` → `get_list_items` |
+| Create, rename, share, or sort a custom list | `create_list` / `update_list` |
+| Add or remove items in a custom list | `update_list_items` |
+| Delete a custom list | confirm → `delete_list` |
+| Check the listening queue (playlist) | `get_playlist` |
+| Add episodes or an Episode List to the queue | `add_to_playlist` |
+| Remove, move, or reorder queued episodes | `update_playlist` |
+| Clear or replace the listening queue | confirm → `clear_playlist` |
 | Get a synthesized answer from transcripts | `ask_podwise` |
 | Summarize an episode | `get_episode_summary` |
 | Get the full transcript | `get_episode_transcript` |
@@ -278,3 +318,6 @@ Integration must already be connected in Podwise settings.
 - **`process_episode` / `complete_audio_upload` run without confirmation**: always wrong — both consume quota.
 - **URL passed where a seq is expected**: extract the trailing integer from the URL first.
 - **`send_episode` / `send_clips` fail**: the Notion / Readwise integration is not connected in Podwise settings.
+- **`delete_list` / `clear_playlist` run without confirmation**: always confirm with the user first because both are destructive.
+- **`update_list` with `shared: true` on a Clip List**: Clip Lists are always private and cannot be shared.
+- **`update_playlist` with `action="reorder"` rejects the order**: `episodeSeqs` must contain the exact same episodes currently in the queue with no additions or omissions. Use `add_to_playlist` / `update_playlist(action="remove")` or confirmed `clear_playlist` to change membership.

@@ -137,9 +137,9 @@ Why for you: {one sentence connecting this episode to the user's interests or ga
 ---
 
 After the list, ask:
-*"Want me to go deeper on any of these — fetch the full summary, highlights, or Q&A for a specific episode? Or would you like me to follow any of the recommended shows?"*
+*"Want me to go deeper on any of these — fetch the full summary, highlights, or Q&A for a specific episode? Or would you like me to follow any of the recommended shows or add episodes to your listening queue?"*
 
-If the user says yes to following, call `set_podcast_follow` with the show's `podcastSeq` and `follow: true`.
+If the user says yes to following, call `set_podcast_follow` with the show's `podcastSeq` and `follow: true`. If they want to queue episodes, call `add_to_playlist` with the chosen `episodeSeqs`.
 
 ## Common Failure Cases
 

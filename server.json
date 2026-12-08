@@ -3,7 +3,7 @@
   "name": "io.github.hardhackerlabs/podwise",
   "title": "Podwise",
   "description": "Podcast knowledge for AI agents: search episodes, pull transcripts and ask questions.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://podwise.ai",
   "repository": {
     "url": "https://github.com/hardhackerlabs/podwise-plugin",

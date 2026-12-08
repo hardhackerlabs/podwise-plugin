@@ -8,7 +8,7 @@
 
 Turn podcast episodes into AI-powered insights from inside Claude Code, Cursor, Codex and ChatGPT. This plugin bundles the **Podwise Agent Skill** with the **remote Podwise MCP server** (`https://mcp.podwise.ai/mcp`), so installing the plugin wires everything up.
 
-In short: **a podcast MCP server for AI agents.** Point any MCP client at `https://mcp.podwise.ai/mcp` and it can search podcasts and episodes, pull a full transcript, read the AI summary, chapters, highlights, Q&A and mind map, ask questions across transcripts, translate an episode, clip key moments, and export notes as Markdown or SRT. The skill teaches your agent how to combine those tools into repeatable workflows.
+In short: **a podcast MCP server for AI agents.** Point any MCP client at `https://mcp.podwise.ai/mcp` and it can search podcasts and episodes, pull a full transcript, read the AI summary, chapters, highlights, Q&A and mind map, ask questions across transcripts, translate an episode, clip key moments, organize custom lists, manage your listening queue, and export notes as Markdown or SRT. The skill teaches your agent how to combine those tools into repeatable workflows.
 
 ## What's included
 
@@ -36,13 +36,15 @@ The skill routes your intent automatically:
 **Endpoint:** `https://mcp.podwise.ai/mcp` — Streamable HTTP, OAuth 2.0. No API key lives in this repository.
 Listed on the official MCP Registry as `io.github.hardhackerlabs/podwise` (see [`server.json`](./server.json)).
 
-38 tools, grouped:
+48 tools, grouped:
 
 | Group | Tools |
 | --- | --- |
 | Account | `get_me` |
 | Search and discovery | `search_episodes`, `search_podcasts`, `get_popular_episodes` |
 | Library and history | `list_followed_episodes`, `list_followed_podcasts`, `list_podcast_episodes`, `list_my_episodes`, `set_podcast_follow`, `set_episode_read` |
+| Custom lists | `list_my_lists`, `get_list_items`, `create_list`, `update_list`, `update_list_items`, `delete_list` |
+| Listening queue (playlist) | `get_playlist`, `add_to_playlist`, `update_playlist`, `clear_playlist` |
 | Processing and import | `process_episode`, `import_episode`, `start_audio_upload`, `complete_audio_upload` |
 | Artifacts and Q&A | `get_episode`, `get_episode_summary`, `get_episode_transcript`, `ask_podwise`, `get_ask_history`, `translate_episode`, `list_episode_translations` |
 | Clips | `create_clip`, `get_clip`, `list_clips`, `delete_clip`, `export_clips_markdown`, `send_clips` |
@@ -111,6 +113,7 @@ Once the plugin is installed and authenticated, just ask. For example:
 - "Summarize this podcast episode: <episode URL>"
 - "Research what podcasts say about <topic>"
 - "Write my weekly listening recap"
+- "Add this week's top AI episodes to my listening queue"
 - "Make language-learning cards from this episode's transcript"
 
 The skill checks the connection with `get_me` first, then routes the request to the matching workflow.

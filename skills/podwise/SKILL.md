@@ -1,7 +1,7 @@
 ---
 name: podwise
-description: "Podcast workflows for Podwise accounts, using the Podwise MCP server: search podcasts and episodes, follow shows and see their new releases, read AI summaries, chapters, highlights, Q&A, mind maps and transcripts of episodes, and ask questions answered from podcast transcripts. Includes guided workflows to catch up on a backlog, write a weekly recap, take episode notes, research a topic across podcasts, debate the ideas in an episode, and build language-learning cards. Use when the user asks about podcasts, podcast episodes, or their Podwise library."
-version: 1.0.0
+description: "Podcast workflows for Podwise accounts, using the Podwise MCP server: search podcasts and episodes, follow shows and see their new releases, read AI summaries, chapters, highlights, Q&A, mind maps and transcripts of episodes, ask questions answered from podcast transcripts, organize custom Episode, Podcast and Clip Lists, and manage the listening queue (playlist). Includes guided workflows to catch up on a backlog, write a weekly recap, take episode notes, research a topic across podcasts, debate the ideas in an episode, and build language-learning cards. Use when the user asks about podcasts, podcast episodes, their listening queue, or their Podwise library."
+version: 1.1.0
 homepage: https://podwise.ai
 metadata:
   clawdbot:
@@ -40,6 +40,8 @@ Every tool identifies content by numeric IDs, not URLs:
 
 - Episode: `episodeSeq` from `https://app.podwise.ai/dashboard/episodes/<seq>`
 - Podcast: `podcastSeq` from `https://app.podwise.ai/dashboard/podcasts/<seq>`
+- Custom list: numeric `listId` from `list_my_lists` (or `https://app.podwise.ai/dashboard/lists/<id>`)
+- Clip: numeric `clipId` from `list_clips` or `get_list_items`
 
 When the user pastes a Podwise URL, extract the trailing integer and pass it as the seq. Link episodes back as `https://app.podwise.ai/dashboard/episodes/<seq>`.
 
@@ -126,7 +128,9 @@ Some requests can be handled directly with a single MCP tool call without loadin
 - Search for an episode or podcast by name — `search_episodes` / `search_podcasts`
 - Check what's trending — `get_popular_episodes`
 - See new episodes from followed shows — `list_followed_episodes`
-- Browse listening or reading history — `list_my_episodes`
+- Browse listening, reading, uploaded, imported, or starred episodes — `list_my_episodes`
+- View or edit custom Episode, Podcast, or Clip Lists — `list_my_lists` / `get_list_items` / `create_list` / `update_list` / `update_list_items` / `delete_list`
+- View or manage the listening queue (playlist) — `get_playlist` / `add_to_playlist` / `update_playlist` / `clear_playlist`
 - Fetch a specific artifact from an episode — `get_episode_summary` / `get_episode_transcript`
 - Export an episode as Markdown or subtitles, or send it to a PKM the user has connected and explicitly requested — `export_episode_markdown` / `export_episode_srt` / `send_episode`
 - Ask a one-off question from transcripts — `ask_podwise`

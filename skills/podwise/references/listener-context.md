@@ -9,6 +9,7 @@ Call these tools before the workflow needs them:
 - `list_followed_podcasts` with `days: 30` — the shows the user follows that published recently.
 - `list_my_episodes` with `type: "played"`, `pageSize: 50` — real listening behaviour (primary signal).
 - `list_my_episodes` with `type: "read"`, `pageSize: 50` — reading/exploration beyond regular listens.
+- Optionally `list_my_episodes` with `type: "starred"`, `pageSize: 20` and `list_my_lists` — high-signal curated favourites and topic lists when present.
 
 From the results, derive:
 
