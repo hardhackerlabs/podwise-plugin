@@ -1,4 +1,6 @@
 # Podwise Plugin
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-hardhackerlabs-podwise-plugin-e10e343e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-hardhackerlabs-podwise-plugin-e10e343e)
+
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-6B4FBB)](https://code.claude.com/docs/en/plugins)
 [![Cursor](https://img.shields.io/badge/Cursor-plugin-000000)](https://cursor.com/marketplace)
