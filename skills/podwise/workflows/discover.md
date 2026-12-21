@@ -119,7 +119,7 @@ For each recommended podcast (up to 4):
 
 Why for you: {one sentence connecting this show to a specific thing in the listener context or stated interests.}
 
-Follow now: {offer to call `set_podcast_follow` with `podcastSeq: {seq}`, `follow: true`} · https://app.podwise.ai/dashboard/podcasts/{seq}
+Follow now: {offer to call `set_podcast_follow` with `podcastSeq: {seq}`, `follow: true`} · https://web.podwise.ai/podcasts/{seq}
 
 ---
 

@@ -12,14 +12,14 @@ Verify the connection before running any workflow:
 
 Every tool identifies content by a **numeric seq**, never by URL.
 
-| Content | Where it comes from | Link format |
+| Content | Where it comes from | Canonical link format |
 | --- | --- | --- |
-| Episode | `episodeSeq`, or the trailing integer of an episode URL | `https://app.podwise.ai/dashboard/episodes/<seq>` |
-| Podcast | `podcastSeq`, or the trailing integer of a podcast URL | `https://app.podwise.ai/dashboard/podcasts/<seq>` |
-| Custom list | numeric `listId` from `list_my_lists`, or the trailing integer of a list URL | `https://app.podwise.ai/dashboard/lists/<id>` |
-| Clip | numeric `clipId` from `list_clips` or `get_list_items` | — |
+| Episode | `episodeSeq`, or the numeric path segment after `/episodes/` in a Podwise URL | `https://web.podwise.ai/episodes/<seq>` |
+| Podcast | `podcastSeq`, or the numeric path segment after `/podcasts/` in a Podwise URL | `https://web.podwise.ai/podcasts/<seq>` |
+| Custom list | numeric `listId` from `list_my_lists`, or the numeric path segment after `/lists/` in a Podwise URL | `https://web.podwise.ai/lists/<id>` |
+| Clip | numeric `clipId` from `list_clips` or `get_list_items`, or the numeric path segment after `/clips/` in a Podwise URL | `https://web.podwise.ai/clips/<clipId>` |
 
-When the user pastes a Podwise URL, strip it to the trailing integer. Search results already return seqs.
+When the user pastes a Podwise URL — either canonical (`https://web.podwise.ai/...`) or legacy (`app.podwise.ai/dashboard/...`, `podwise.ai/dashboard/...`) — extract the numeric `<seq>` / `<id>` path segment immediately following `/episodes/`, `/podcasts/`, `/lists/`, or `/clips/`, ignoring query parameters (e.g. `?locate=120`) and trailing subpaths (e.g. `/chat`). Always link back using `https://web.podwise.ai/...`. Search results already return seqs.
 
 ---
 
@@ -316,7 +316,7 @@ Integration must already be connected in Podwise settings.
 - **`ask_podwise` returns a quota error**: report it directly. Do not fabricate an answer.
 - **SRT export returns a download link**: long transcripts are not sent inline — share the link with the user (valid for 10 minutes).
 - **`process_episode` / `complete_audio_upload` run without confirmation**: always wrong — both consume quota.
-- **URL passed where a seq is expected**: extract the trailing integer from the URL first.
+- **URL passed where a seq is expected**: extract the numeric `<seq>` / `<id>` path segment immediately following `/episodes/`, `/podcasts/`, `/lists/`, or `/clips/` first (ignoring query parameters and trailing subpaths).
 - **`send_episode` / `send_clips` fail**: the Notion / Readwise integration is not connected in Podwise settings.
 - **`delete_list` / `clear_playlist` run without confirmation**: always confirm with the user first because both are destructive.
 - **`update_list` with `shared: true` on a Clip List**: Clip Lists are always private and cannot be shared.
