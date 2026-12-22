@@ -1,7 +1,7 @@
 ---
 name: podwise
 description: "Podcast workflows for Podwise accounts, using the Podwise MCP server: search podcasts and episodes, follow shows and see their new releases, read AI summaries, chapters, highlights, Q&A, mind maps and transcripts of episodes, ask questions answered from podcast transcripts, organize custom Episode, Podcast and Clip Lists, and manage the listening queue (playlist). Includes guided workflows to catch up on a backlog, write a weekly recap, take episode notes, research a topic across podcasts, debate the ideas in an episode, and build language-learning cards. Use when the user asks about podcasts, podcast episodes, their listening queue, or their Podwise library."
-version: 1.1.0
+version: 1.1.1
 homepage: https://podwise.ai
 metadata:
   clawdbot:
