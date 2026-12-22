@@ -25,7 +25,7 @@ If the user skips the questions, proceed with default formatting and generic exp
 
 The user may provide the episode in several ways:
 
-- A Podwise episode link or seq: `https://app.podwise.ai/dashboard/episodes/{seq}` — extract the trailing integer as `seq`.
+- A Podwise episode link or seq: `https://web.podwise.ai/episodes/{seq}` (or legacy `/dashboard/episodes/{seq}`) — extract the numeric path segment after `/episodes/` as `seq` (ignoring query parameters like `?locate=...` and trailing subpaths like `/chat`).
 - An episode title or keyword — in this case, search first:
 
   - `search_episodes` with `query: "{title or keyword}"`

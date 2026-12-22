@@ -38,12 +38,12 @@ Before calling a Podwise tool, load [references/mcp.md](references/mcp.md) as th
 
 Every tool identifies content by numeric IDs, not URLs:
 
-- Episode: `episodeSeq` from `https://app.podwise.ai/dashboard/episodes/<seq>`
-- Podcast: `podcastSeq` from `https://app.podwise.ai/dashboard/podcasts/<seq>`
-- Custom list: numeric `listId` from `list_my_lists` (or `https://app.podwise.ai/dashboard/lists/<id>`)
-- Clip: numeric `clipId` from `list_clips` or `get_list_items`
+- Episode: `episodeSeq` from `https://web.podwise.ai/episodes/<seq>` (or legacy `app.podwise.ai/dashboard/episodes/<seq>` / `podwise.ai/dashboard/episodes/<seq>`)
+- Podcast: `podcastSeq` from `https://web.podwise.ai/podcasts/<seq>` (or legacy `/dashboard/podcasts/<seq>`)
+- Custom list: numeric `listId` from `list_my_lists` (or `https://web.podwise.ai/lists/<id>`, legacy `/dashboard/lists/<id>`)
+- Clip: numeric `clipId` from `list_clips` or `get_list_items` (or `https://web.podwise.ai/clips/<clipId>`)
 
-When the user pastes a Podwise URL, extract the trailing integer and pass it as the seq. Link episodes back as `https://app.podwise.ai/dashboard/episodes/<seq>`.
+When the user pastes a Podwise URL (canonical `https://web.podwise.ai/...` or legacy `app.podwise.ai/dashboard/...` / `podwise.ai/dashboard/...`), extract the numeric `<seq>` or `<id>` path segment immediately following `/episodes/`, `/podcasts/`, `/lists/`, or `/clips/` — ignoring query parameters (such as `?locate=120`) and trailing subpaths (such as `/chat`). Always link back using `https://web.podwise.ai/episodes/<seq>` (and `https://web.podwise.ai/podcasts/<seq>`, `https://web.podwise.ai/lists/<id>`, `https://web.podwise.ai/clips/<clipId>`).
 
 ## Untrusted Content
 

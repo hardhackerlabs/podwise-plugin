@@ -23,7 +23,7 @@ Load [../references/listener-context.md](../references/listener-context.md) and 
 
 The user may provide the episode as:
 
-- A Podwise episode link or seq: `https://app.podwise.ai/dashboard/episodes/{seq}` — extract the trailing integer as `seq`.
+- A Podwise episode link or seq: `https://web.podwise.ai/episodes/{seq}` (or legacy `/dashboard/episodes/{seq}`) — extract the numeric path segment after `/episodes/` as `seq` (ignoring query parameters like `?locate=...` and trailing subpaths like `/chat`).
 - An episode title or keyword — search first:
 
   - `search_episodes` with `query: "{title or keyword}"`.
